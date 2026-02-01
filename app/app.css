@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: "Press Start 2P", cursive;
+  --font-terminal: "VT323", monospace;
+
+  --color-retro-bg: #0b0f0c;
+  --color-retro-text: #7cff6b;
+  --color-retro-dim: #3d5c38;
+  --color-retro-accent: #e6e6e6;
+  --color-retro-cyan: #00ffff;
+}
+
+html,
+body {
+  background-color: var(--color-retro-bg);
+  color: var(--color-retro-text);
+  font-family: var(--font-terminal);
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0) 50%,
+    rgba(0, 0, 0, 0.2) 50%,
+    rgba(0, 0, 0, 0.2)
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.6;
+}
+
+.flicker {
+  animation: flicker 0.15s infinite;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(18, 16, 16, 0.02);
+  z-index: 51;
+}
+
+@keyframes flicker {
+  0% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.9;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-retro-bg);
+  border-left: 2px solid var(--color-retro-dim);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-retro-text);
+  border: 2px solid var(--color-retro-bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-retro-cyan);
+}
+
+.cursor-blink {
+  display: inline-block;
+  width: 10px;
+  height: 1.2em;
+  background-color: var(--color-retro-text);
+  animation: blink 1s step-end infinite;
+  vertical-align: middle;
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.crt-glow {
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.9);
+}
